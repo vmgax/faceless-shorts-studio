@@ -22,7 +22,7 @@ Remotion is free for individuals and small teams; larger companies need
 ## Set up
 
 ```bash
-git clone <this repo's URL> my-channel
+git clone https://github.com/vmgax/faceless-shorts-studio.git my-channel
 cd my-channel
 python3 setup.py      # checks your tools, asks about your channel, saves your keys privately
 claude                # then type: /setup-channel

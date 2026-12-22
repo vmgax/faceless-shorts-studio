@@ -1,0 +1,506 @@
+{
+  "id": "short-21-sr71-speed",
+  "title": "Its Defense Against Missiles? Speed Up.",
+  "composition": "Short21SR71",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 31.5
+  },
+  "voiceStatus": "elevenlabs:TX3LPaxmHKxFdv7VOQHJ",
+  "voicePlan": "elevenlabs:TX3LPaxmHKxFdv7VOQHJ eleven_multilingual_v2 stability=0.4 style=0.5 max-pause=0.45 (brand §1)",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "Its defense against missiles? Speed up.",
+      "start": 0.3,
+      "end": 2.54,
+      "words": [
+        {
+          "w": "Its",
+          "start": 0.3,
+          "end": 0.486
+        },
+        {
+          "w": "defense",
+          "start": 0.544,
+          "end": 0.95
+        },
+        {
+          "w": "against",
+          "start": 0.973,
+          "end": 1.229
+        },
+        {
+          "w": "missiles?",
+          "start": 1.31,
+          "end": 1.798
+        },
+        {
+          "w": "Speed",
+          "start": 1.949,
+          "end": 2.216
+        },
+        {
+          "w": "up.",
+          "start": 2.262,
+          "end": 2.55
+        }
+      ]
+    },
+    {
+      "beat": "jet",
+      "text": "This is Lockheed's SR-71. It was built to cruise above Mach three, up to eighty-five thousand feet.",
+      "start": 2.84,
+      "end": 8.78,
+      "words": [
+        {
+          "w": "This",
+          "start": 2.84,
+          "end": 3.049
+        },
+        {
+          "w": "is",
+          "start": 3.095,
+          "end": 3.177
+        },
+        {
+          "w": "Lockheed's",
+          "start": 3.258,
+          "end": 3.757
+        },
+        {
+          "w": "SR-71.",
+          "start": 3.838,
+          "end": 4.953
+        },
+        {
+          "w": "It",
+          "start": 5.162,
+          "end": 5.278
+        },
+        {
+          "w": "was",
+          "start": 5.313,
+          "end": 5.406
+        },
+        {
+          "w": "built",
+          "start": 5.452,
+          "end": 5.626
+        },
+        {
+          "w": "to",
+          "start": 5.661,
+          "end": 5.708
+        },
+        {
+          "w": "cruise",
+          "start": 5.754,
+          "end": 6.01
+        },
+        {
+          "w": "above",
+          "start": 6.033,
+          "end": 6.253
+        },
+        {
+          "w": "Mach",
+          "start": 6.323,
+          "end": 6.567
+        },
+        {
+          "w": "three,",
+          "start": 6.625,
+          "end": 7.078
+        },
+        {
+          "w": "up",
+          "start": 7.252,
+          "end": 7.368
+        },
+        {
+          "w": "to",
+          "start": 7.403,
+          "end": 7.449
+        },
+        {
+          "w": "eighty-five",
+          "start": 7.542,
+          "end": 8.041
+        },
+        {
+          "w": "thousand",
+          "start": 8.076,
+          "end": 8.39
+        },
+        {
+          "w": "feet.",
+          "start": 8.448,
+          "end": 8.788
+        }
+      ]
+    },
+    {
+      "beat": "evade",
+      "text": "It could jam radar. But if a missile launched, the standard move was to accelerate.",
+      "start": 9.08,
+      "end": 13.7,
+      "words": [
+        {
+          "w": "It",
+          "start": 9.08,
+          "end": 9.243
+        },
+        {
+          "w": "could",
+          "start": 9.301,
+          "end": 9.486
+        },
+        {
+          "w": "jam",
+          "start": 9.556,
+          "end": 9.777
+        },
+        {
+          "w": "radar.",
+          "start": 9.846,
+          "end": 10.345
+        },
+        {
+          "w": "But",
+          "start": 10.601,
+          "end": 10.752
+        },
+        {
+          "w": "if",
+          "start": 10.786,
+          "end": 10.844
+        },
+        {
+          "w": "a",
+          "start": 10.903,
+          "end": 10.926
+        },
+        {
+          "w": "missile",
+          "start": 10.995,
+          "end": 11.297
+        },
+        {
+          "w": "launched,",
+          "start": 11.332,
+          "end": 11.808
+        },
+        {
+          "w": "the",
+          "start": 11.924,
+          "end": 12.017
+        },
+        {
+          "w": "standard",
+          "start": 12.064,
+          "end": 12.4
+        },
+        {
+          "w": "move",
+          "start": 12.458,
+          "end": 12.656
+        },
+        {
+          "w": "was",
+          "start": 12.69,
+          "end": 12.795
+        },
+        {
+          "w": "to",
+          "start": 12.841,
+          "end": 12.899
+        },
+        {
+          "w": "accelerate.",
+          "start": 12.969,
+          "end": 13.707
+        }
+      ]
+    },
+    {
+      "beat": "why",
+      "text": "Its speed and height made it very hard to catch.",
+      "start": 14.0,
+      "end": 16.48,
+      "words": [
+        {
+          "w": "Its",
+          "start": 14.0,
+          "end": 14.209
+        },
+        {
+          "w": "speed",
+          "start": 14.244,
+          "end": 14.569
+        },
+        {
+          "w": "and",
+          "start": 14.604,
+          "end": 14.673
+        },
+        {
+          "w": "height",
+          "start": 14.743,
+          "end": 14.987
+        },
+        {
+          "w": "made",
+          "start": 15.045,
+          "end": 15.184
+        },
+        {
+          "w": "it",
+          "start": 15.207,
+          "end": 15.265
+        },
+        {
+          "w": "very",
+          "start": 15.335,
+          "end": 15.591
+        },
+        {
+          "w": "hard",
+          "start": 15.649,
+          "end": 15.834
+        },
+        {
+          "w": "to",
+          "start": 15.869,
+          "end": 15.927
+        },
+        {
+          "w": "catch.",
+          "start": 15.985,
+          "end": 16.483
+        }
+      ]
+    },
+    {
+      "beat": "record",
+      "text": "And in nineteen seventy-six, one set a speed record: two thousand one hundred ninety-three miles an hour.",
+      "start": 16.78,
+      "end": 22.61,
+      "words": [
+        {
+          "w": "And",
+          "start": 16.78,
+          "end": 17.001
+        },
+        {
+          "w": "in",
+          "start": 17.059,
+          "end": 17.128
+        },
+        {
+          "w": "nineteen",
+          "start": 17.21,
+          "end": 17.628
+        },
+        {
+          "w": "seventy-six,",
+          "start": 17.697,
+          "end": 18.545
+        },
+        {
+          "w": "one",
+          "start": 18.754,
+          "end": 18.974
+        },
+        {
+          "w": "set",
+          "start": 19.021,
+          "end": 19.172
+        },
+        {
+          "w": "a",
+          "start": 19.206,
+          "end": 19.241
+        },
+        {
+          "w": "speed",
+          "start": 19.288,
+          "end": 19.543
+        },
+        {
+          "w": "record:",
+          "start": 19.59,
+          "end": 20.008
+        },
+        {
+          "w": "two",
+          "start": 20.251,
+          "end": 20.413
+        },
+        {
+          "w": "thousand",
+          "start": 20.483,
+          "end": 20.843
+        },
+        {
+          "w": "one",
+          "start": 20.924,
+          "end": 21.075
+        },
+        {
+          "w": "hundred",
+          "start": 21.11,
+          "end": 21.342
+        },
+        {
+          "w": "ninety-three",
+          "start": 21.412,
+          "end": 21.888
+        },
+        {
+          "w": "miles",
+          "start": 21.923,
+          "end": 22.155
+        },
+        {
+          "w": "an",
+          "start": 22.19,
+          "end": 22.248
+        },
+        {
+          "w": "hour.",
+          "start": 22.271,
+          "end": 22.613
+        }
+      ]
+    },
+    {
+      "beat": "stands",
+      "text": "Fifty years on, it's still the record. No crewed jet has officially flown faster.",
+      "start": 22.91,
+      "end": 27.62,
+      "words": [
+        {
+          "w": "Fifty",
+          "start": 22.91,
+          "end": 23.247
+        },
+        {
+          "w": "years",
+          "start": 23.293,
+          "end": 23.514
+        },
+        {
+          "w": "on,",
+          "start": 23.583,
+          "end": 23.92
+        },
+        {
+          "w": "it's",
+          "start": 23.978,
+          "end": 24.129
+        },
+        {
+          "w": "still",
+          "start": 24.164,
+          "end": 24.35
+        },
+        {
+          "w": "the",
+          "start": 24.396,
+          "end": 24.466
+        },
+        {
+          "w": "record.",
+          "start": 24.512,
+          "end": 24.953
+        },
+        {
+          "w": "No",
+          "start": 25.311,
+          "end": 25.508
+        },
+        {
+          "w": "crewed",
+          "start": 25.578,
+          "end": 25.857
+        },
+        {
+          "w": "jet",
+          "start": 25.903,
+          "end": 26.101
+        },
+        {
+          "w": "has",
+          "start": 26.147,
+          "end": 26.251
+        },
+        {
+          "w": "officially",
+          "start": 26.298,
+          "end": 26.739
+        },
+        {
+          "w": "flown",
+          "start": 26.786,
+          "end": 27.018
+        },
+        {
+          "w": "faster.",
+          "start": 27.076,
+          "end": 27.626
+        }
+      ]
+    },
+    {
+      "beat": "loop",
+      "text": "So when a missile came up after it...",
+      "start": 27.92,
+      "end": 29.56,
+      "words": [
+        {
+          "w": "So",
+          "start": 27.92,
+          "end": 28.117
+        },
+        {
+          "w": "when",
+          "start": 28.164,
+          "end": 28.292
+        },
+        {
+          "w": "a",
+          "start": 28.326,
+          "end": 28.35
+        },
+        {
+          "w": "missile",
+          "start": 28.384,
+          "end": 28.651
+        },
+        {
+          "w": "came",
+          "start": 28.686,
+          "end": 28.872
+        },
+        {
+          "w": "up",
+          "start": 28.907,
+          "end": 29.0
+        },
+        {
+          "w": "after",
+          "start": 29.058,
+          "end": 29.313
+        },
+        {
+          "w": "it...",
+          "start": 29.371,
+          "end": 29.568
+        }
+      ]
+    }
+  ]
+}

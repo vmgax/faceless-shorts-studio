@@ -1,0 +1,51 @@
+{
+  "batch_start_date": null,
+  "publish_time_local": "07:00",
+  "min_lead_minutes": 60,
+  "duration_s": {
+    "min": 28,
+    "max": 35
+  },
+  "hashtags": [
+    "#shorts"
+  ],
+  "tags": [],
+  "category_id": "27",
+  "default_language": "en",
+  "default_audio_language": "en-US",
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "autonomy": {
+    "_note": "Off by default. When on, reviewer PASS verdicts replace your approvals and tools/autopilot.py (macOS) can produce and publish Shorts with nobody watching. Read docs/autopilot.md first. push_to_github sends finished work to your own PRIVATE origin.",
+    "enabled": false,
+    "work_ahead_days": 4,
+    "push_to_github": false
+  },
+  "budgets": {
+    "_note": "Spend limits per Short. Inside them the pipeline spends without asking; over them it stops. Only you change these. Spent amounts: shorts/<folder>/spend.json.",
+    "voice_chars_per_short": 650,
+    "sfx_credits_per_short": 150,
+    "sfx_credits_per_second": 20
+  },
+  "_notes": [
+    "Written by `python3 setup.py`; safe to edit by hand.",
+    "Day N publishes N-1 days after batch_start_date, at publish_time_local in `timezone`.",
+    "category_id 27 = Education, 28 = Science & Technology, 24 = Entertainment.",
+    "contains_synthetic_media: YouTube asks for disclosure of REALISTIC altered or synthetic content. Set true when that applies to your videos."
+  ],
+  "timezone": null,
+  "channel": {
+    "name": "",
+    "niche": "",
+    "audience": ""
+  },
+  "voice": {
+    "voice_id": "",
+    "stability": 0.4,
+    "style": 0.5,
+    "max_pause": 0.45
+  },
+  "youtube": {
+    "app_in_testing": true
+  }
+}

@@ -1,0 +1,61 @@
+# secrets
+.env
+
+# dependencies / build output
+node_modules/
+remotion/out/
+__pycache__/
+*.pyc
+venv/
+
+# heavy regenerable per-short artifacts:
+# voice/ = cached ElevenLabs TTS lines, output/ = rendered videos.
+# Both are rebuilt by the pipeline; finals are linked from the README instead.
+shorts/*/voice/
+shorts/*/output/
+ai-shorts/*/voice/
+ai-shorts/*/output/
+vox-shorts/*/voice/
+vox-shorts/*/output/
+
+# ai-shorts working copies of generated clips — the canonical (committed) copies
+# live in media/projects/<name>/ where the composition reads them via staticFile()
+ai-shorts/*/shots/*.mp4
+ai-shorts/*/bakeoff/*.mp4
+
+# local editor config
+.vscode/
+
+# local TTS experiments (Chatterbox venv, model caches)
+.venv-chatterbox/
+.cache/
+# nested voice caches too (e.g. shorts/short-13-first-flight/chatterbox/voice/)
+shorts/**/voice/
+
+# YouTube scheduler: OAuth client + token (never commit)
+.secrets/
+# ...and the same files if they land anywhere else (e.g. a client JSON downloaded into the repo)
+client_secret*.json
+*-token.json
+analytics/*.tmp
+
+# studio.py writer lock
+.studio.lock
+
+# autopilot (tools/autopilot.py): run lock + logs
+.autopilot.lock
+logs/
+
+# one-shot bundle entries written by remotion/scripts/shots-lib.mjs
+remotion/src/.entry/
+
+# generated library audio: ElevenLabs' terms don't allow passing clips on as a library.
+# Recipes (palette.json) are committed; each user generates their own clips.
+media/library/sfx/clips/*
+media/library/music/clips/*
+!media/library/*/clips/.gitkeep
+
+# analytics exports
+analytics/
+
+.DS_Store

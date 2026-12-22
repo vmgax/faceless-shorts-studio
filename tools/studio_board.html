@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviation Shorts Studio</title>
+<style>
+  :root {
+    --navy: #0B1D36; --navy2: #132B4D; --navy3: #1E3D66; --night: #07111F;
+    --white: #FFFFFF; --cloud: #E8EEF6; --slate: #8FA3BF; --amber: #FFB23E;
+    --ok: #5FD39A; --bad: #FF7A7A;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+         color: var(--cloud); background: linear-gradient(180deg, var(--night), var(--navy) 40%); min-height: 100vh; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 20px 28px;
+           border-bottom: 1px solid var(--navy3); position: sticky; top: 0; background: rgba(7,17,31,.92);
+           backdrop-filter: blur(6px); z-index: 2; }
+  h1 { font-size: 18px; margin: 0; color: var(--white); letter-spacing: .02em; }
+  h1 span { color: var(--amber); }
+  .meta { color: var(--slate); font-size: 13px; }
+  .meta b { color: var(--cloud); font-weight: 600; }
+  .spacer { flex: 1; }
+  button { font: inherit; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; font-weight: 600; }
+  button.primary { background: var(--amber); color: var(--night); }
+  button.ghost { background: var(--navy2); color: var(--cloud); border: 1px solid var(--navy3); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  main { padding: 20px 28px 60px; max-width: 1180px; margin: 0 auto; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 16px; color: var(--slate); font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .card { background: var(--navy2); border: 1px solid var(--navy3); border-radius: 14px; padding: 14px 16px;
+          display: flex; flex-direction: column; gap: 8px; }
+  .card.ready { border-color: var(--amber); }
+  .row1 { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--slate); }
+  .day { color: var(--white); font-weight: 700; font-size: 13px; }
+  .type { padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+          letter-spacing: .04em; background: var(--navy3); color: var(--cloud); }
+  .title { color: var(--white); font-size: 15px; font-weight: 600; }
+  .dots { display: flex; gap: 4px; align-items: center; }
+  .dot { width: 22px; height: 5px; border-radius: 3px; background: var(--navy3); }
+  .dot.on { background: var(--slate); }
+  .dot.cur { background: var(--amber); }
+  .stage { font-size: 12px; color: var(--amber); font-weight: 600; margin-left: 6px; text-transform: uppercase; letter-spacing: .04em; }
+  .when { font-size: 12px; color: var(--slate); }
+  ul.issues { margin: 0; padding-left: 18px; font-size: 12px; }
+  ul.issues li.b { color: var(--bad); }
+  ul.issues li.w { color: var(--amber); }
+  .desc { white-space: pre-wrap; font-size: 12px; color: var(--cloud); background: var(--navy); border: 1px solid var(--navy3);
+          border-radius: 8px; padding: 8px 10px; }
+  .desc .t { color: var(--white); font-weight: 600; display: block; margin-bottom: 4px; }
+  .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  a { color: var(--amber); }
+  .okline { color: var(--ok); font-size: 12px; }
+  .overlay { position: fixed; inset: 0; background: rgba(7,17,31,.78); display: none; align-items: center;
+             justify-content: center; z-index: 5; padding: 20px; }
+  .overlay.show { display: flex; }
+  .modal { background: var(--navy2); border: 1px solid var(--navy3); border-radius: 14px; padding: 20px 22px;
+           max-width: 640px; width: 100%; max-height: 85vh; overflow: auto; }
+  .modal h2 { margin: 0 0 10px; font-size: 16px; color: var(--white); }
+  .plan { border-top: 1px solid var(--navy3); padding: 10px 0; font-size: 13px; }
+  .plan .t { color: var(--white); font-weight: 600; }
+  .plan .s { color: var(--slate); font-size: 12px; }
+  .err { color: var(--bad); }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--navy3); color: var(--white);
+           padding: 10px 16px; border-radius: 10px; display: none; z-index: 6; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Aviation Shorts <span>Studio</span></h1>
+  <div class="meta" id="hdr"></div>
+  <div class="spacer"></div>
+  <button class="ghost" onclick="load()">Refresh</button>
+  <button class="primary" id="schedBtn" onclick="preview()">Schedule ready Shorts</button>
+</header>
+<main>
+  <p class="err" id="warn" style="display:none;margin:0 0 12px"></p>
+  <div class="legend" id="legend"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="overlay" id="ov"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TOKEN = "__STUDIO_TOKEN__";
+const TYPES = { why: "Why", comparison: "Compare", record: "Record", history: "History" };
+let STATE = null;
+
+async function api(path, body) {
+  const opt = { headers: { "X-Studio-Token": TOKEN } };
+  if (body !== undefined) {
+    opt.method = "POST";
+    opt.headers["Content-Type"] = "application/json";
+    opt.body = JSON.stringify(body);
+  }
+  const r = await fetch(path, opt);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(toast._h); toast._h = setTimeout(() => t.style.display = "none", 4000);
+}
+
+async function load() {
+  try { STATE = await api("/api/state"); } catch (e) { toast(e.message); return; }
+  render();
+}
+
+function render() {
+  const s = STATE;
+  document.getElementById("hdr").innerHTML =
+    `Day 1: <b>${esc(s.start || "not set")}</b> · daily at <b>${esc(s.publish_time)} local</b> · ` +
+    `YouTube: <b>${esc(s.channel || "not connected")}</b>`;
+  const warn = document.getElementById("warn");
+  warn.textContent = s.signin_warning || "";
+  warn.style.display = s.signin_warning ? "block" : "none";
+  document.getElementById("legend").innerHTML =s.stages.map((x, i) => `${i + 1}. ${esc(x)}`).join(" &nbsp;→&nbsp; ");
+  const ready = s.rows.filter(r => r.stage === "final" && r.blockers.length === 0);
+  const btn = document.getElementById("schedBtn");
+  btn.textContent = ready.length ? `Schedule ${ready.length} ready Short${ready.length > 1 ? "s" : ""}` : "Schedule ready Shorts";
+  btn.disabled = ready.length === 0;
+  document.getElementById("grid").innerHTML = s.rows.map(card).join("");
+}
+
+function card(r) {
+  const idx = STATE.stages.indexOf(r.stage);
+  const dots = STATE.stages.map((_, i) => `<span class="dot ${i < idx ? "on" : i === idx ? "cur" : ""}"></span>`).join("");
+  const isReady = r.stage === "final" && r.blockers.length === 0;
+  let body = "";
+  if (r.stage === "final") {
+    if (r.meta) {
+      body += `<div class="desc"><span class="t">${esc(r.meta.title)}</span>${esc(r.meta.description)}</div>`;
+    }
+    const issues = r.blockers.map(b => `<li class="b">${esc(b)}</li>`).concat(r.warnings.map(w => `<li class="w">${esc(w)}</li>`));
+    if (issues.length) body += `<ul class="issues">${issues.join("")}</ul>`;
+    const acts = [];
+    if (r.meta && !r.meta.approved) acts.push(`<button class="ghost" onclick="approve(${r.day})">Approve title + description</button>`);
+    if (isReady) acts.push(`<span class="okline">Ready to schedule</span>`);
+    if (acts.length) body += `<div class="actions">${acts.join("")}</div>`;
+  }
+  if (r.video_id) {
+    body += r.studio_url
+      ? `<div class="actions"><a href="${esc(r.studio_url)}" target="_blank" rel="noopener">Open in YouTube Studio ↗</a></div>`
+      : `<ul class="issues"><li class="b">Upload result unknown: check YouTube Studio</li></ul>`;
+  }
+  if (r.stage === "measured") body += `<div class="when">Day-7 views: ${esc(r.views_d7)}</div>`;
+  return `<div class="card ${isReady ? "ready" : ""}">
+    <div class="row1"><span class="day">Day ${r.day}</span><span class="type">${esc(TYPES[r.type] || r.type)}</span>
+      <span>#${esc(r.idea_no)}</span><span class="spacer"></span></div>
+    <div class="title">${esc(r.title)}</div>
+    <div class="dots">${dots}<span class="stage">${esc(r.stage)}</span></div>
+    <div class="when">${r.publish_local ? `${esc(r.publish_local)} local · ${esc(r.publish_et)}` : "Publish date set once the batch start date is set"}</div>
+    ${body}
+  </div>`;
+}
+
+async function approve(day) {
+  const r = STATE.rows.find(x => x.day === day);
+  if (!confirm(`Approve this title and description for day ${day}?\n\n${r.meta.title}\n\n${r.meta.description}\n\nThey can't be edited after the Short is published.`)) return;
+  try { await api("/api/approve", { day }); toast(`Day ${day} approved`); } catch (e) { toast(e.message); }
+  load();
+}
+
+function closeModal() { document.getElementById("ov").classList.remove("show"); }
+
+async function preview() {
+  let rep;
+  try { rep = await api("/api/schedule", { go: false }); } catch (e) { toast(e.message); return; }
+  const m = document.getElementById("modal");
+  const plans = rep.ready.map(i => `<div class="plan"><div class="t">Day ${i.day}: ${esc(i.title)}</div>
+      <div class="s">Goes live ${esc(i.publish_local)} local · ${esc(i.publish_et)}</div>
+      <div class="s">${esc(i.file)}</div>
+      ${i.warnings.map(w => `<div class="s" style="color:var(--amber)">${esc(w)}</div>`).join("")}</div>`).join("");
+  const skipped = rep.skipped.length ? `<div class="plan s">Not ready: ${rep.skipped.map(i => "day " + i.day).join(", ")}</div>` : "";
+  const ch = rep.channel ? esc(rep.channel) : null;
+  m.innerHTML = `<h2>Schedule ${rep.ready.length} Short${rep.ready.length === 1 ? "" : "s"}</h2>
+    <div class="meta">Each one uploads as <b>private</b> and YouTube makes it public at its time. Channel: <b>${ch || "not connected"}</b></div>
+    ${plans}${skipped}
+    ${ch ? "" : `<p class="err">Connect YouTube first: run <code>python3 tools/youtube.py auth</code> in Terminal.</p>`}
+    ${rep.signin_warning ? `<p class="err">${esc(rep.signin_warning)}</p>` : ""}
+    <div class="actions" style="margin-top:14px">
+      <button class="primary" id="goBtn" ${rep.ready.length && ch && !rep.signin_expired ? "" : "disabled"} onclick="go()">Upload and schedule on ${ch || "YouTube"}</button>
+      <button class="ghost" onclick="closeModal()">Cancel</button>
+    </div>`;
+  document.getElementById("ov").classList.add("show");
+}
+
+async function go() {
+  const b = document.getElementById("goBtn");
+  b.disabled = true; b.textContent = "Uploading…";
+  let rep;
+  try { rep = await api("/api/schedule", { go: true }); }
+  catch (e) { document.getElementById("modal").innerHTML += `<p class="err">${esc(e.message)}</p>`; b.textContent = "Failed"; return; }
+  const lines = rep.results.map(r => r.ok
+    ? `<div class="plan"><div class="t">Day ${r.day} scheduled for ${esc(r.publish_local)} local</div>
+        <a href="${esc(r.studio_url)}" target="_blank" rel="noopener">Open in YouTube Studio ↗</a>
+        ${r.warning ? `<div class="s" style="color:var(--amber)">${esc(r.warning)}</div>` : ""}</div>`
+    : `<div class="plan"><div class="t err">Day ${r.day} failed</div><div class="s">${esc(r.error)}</div></div>`).join("");
+  document.getElementById("modal").innerHTML = `<h2>Done</h2>${lines || "<p>Nothing was uploaded.</p>"}
+    <div class="actions" style="margin-top:14px"><button class="primary" onclick="closeModal();load()">Close</button></div>`;
+}
+
+load();
+</script>
+</body>
+</html>
